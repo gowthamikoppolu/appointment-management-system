@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* Global Reset */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+
+/* Body Background */
+
+body{
+  background-image:
+  linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+  url("https://www.istockphoto.com/vector/vector-of-a-medical-staff-group-of-doctors-and-nurses-gm1290139310-385614185");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  min-height:100vh;
+  background-color:#f5f9ff;
+  color:#0f172a;
+}
+
+/* Main Container */
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+/* Headings */
+
+h1{
+  text-align:center;
+  color:#0f172a;
+  font-size:36px;
+  margin-bottom:30px;
+}
+
+h2{
+  color:#1e293b;
+  margin-bottom:15px;
+}
+
+/* Card */
+
+.card{
+  background:#ffffff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+}
+
+/* Grid */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+/* Labels */
+
+label{
+  color:#0f172a;
+  font-weight:500;
+}
+
+/* Inputs */
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:14px;
+  background:#ffffff;
+  color:#111827;
+}
+
+/* Input focus */
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:#0284c7;
+  box-shadow:0 0 0 2px rgba(2,132,199,0.2);
+}
+
+/* Placeholder */
+
+input::placeholder,
+textarea::placeholder{
+  color:#64748b;
+}
+
+/* Dropdown text */
+
+option{
+  color:#111827;
+}
+
+/* Buttons */
+
+button{
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  color:white;
+  border:none;
+  padding:12px;
+  width:100%;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* Links */
+
+a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:500;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+/* Navbar */
+
+.navbar{
+  background:white;
+  padding:15px 30px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.navbar h2{
+  color:#0284c7;
+}
+
+.nav-links a{
+  margin-left:20px;
+}
+
+/* Dashboard Cards */
+
+.dashboard-card{
+  text-align:center;
+}
+
+.dashboard-card h3{
+  color:#0284c7;
+  font-size:28px;
+}
+
+.dashboard-card p{
+  color:#475569;
+}
+
+/* Login Page Fix */
+
+input[type="text"],
+input[type="password"]{
+  background:#ffffff;
+  color:#111827;
+}
+
+/* Demo credentials box */
+
+.demo-box{
+  background:#f1f5f9;
+  padding:15px;
+  border-radius:8px;
+  color:#0f172a;
+}
+
+/* Fix faded UI elements */
+
+p,
+span,
+div{
+  color:#1f2937;
+}
+
+/* Sidebar text */
+
+.sidebar,
+.sidebar *{
+  color:#1e293b;
+}
+
+/* Prevent opacity issues */
+
+*{
+  opacity:1;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  h1{
+    font-size:28px;
+  }
+
+}

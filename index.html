@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Title -->
+  <title>HealthCare Portal | Book Doctor Appointments</title>
+
+  <!-- Description -->
+  <meta name="description" content="Book appointments with doctors, manage medical records, and access healthcare services online." />
+
+  <!-- Theme Color - Updated to blue/green gradient -->
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons (optional, but adds nice icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/icon" href="/favicon.ico" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/src/index.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 50%, #ecfdf5 100%);
+      min-height: 100vh;
+    }
+
+    #loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #059669, #10b981);
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Loading animation */
+    .loader {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+
+    .pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Loading text with dots animation */
+    .loading-text {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 16px;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      display: inline-block;
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dotPulse {
+      0%, 60%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      30% {
+        transform: scale(1.5);
+        opacity: 0.8;
+      }
+    }
+
+    /* Healthcare icon animation */
+    .health-icon {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .health-icon i {
+      font-size: 32px;
+      animation: float 3s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    .health-icon i:nth-child(1) { animation-delay: 0s; color: #93c5fd; }
+    .health-icon i:nth-child(2) { animation-delay: 0.2s; color: #6ee7b7; }
+    .health-icon i:nth-child(3) { animation-delay: 0.4s; color: #fde047; }
+    .health-icon i:nth-child(4) { animation-delay: 0.6s; color: #fca5a5; }
+    .health-icon i:nth-child(5) { animation-delay: 0.8s; color: #c4b5fd; }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #e0f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Medical pattern background */
+    .medical-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L30 55 M5 30 L55 30' stroke='rgba(255,255,255,0.1)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='4' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Welcome message */
+    .welcome-message {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.9);
+      max-width: 300px;
+      line-height: 1.6;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      #loading {
+        font-size: 20px;
+      }
+      
+      .health-icon i {
+        font-size: 24px;
+      }
+      
+      .loader {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- React Root -->
+  <div id="root"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading">
+    <!-- Medical pattern background -->
+    <div class="medical-pattern"></div>
+    
+    <!-- Animated healthcare icons -->
+    <div class="health-icon">
+      <i class="fas fa-heartbeat"></i>
+      <i class="fas fa-stethoscope"></i>
+      <i class="fas fa-pills"></i>
+      <i class="fas fa-hospital"></i>
+      <i class="fas fa-bone"></i>
+    </div>
+    
+    <!-- Spinner -->
+    <div class="loader"></div>
+    
+    <!-- Loading text with animated dots -->
+    <div style="font-size: 28px; font-weight: 700; margin-bottom: 8px; background: linear-gradient(135deg, #fff, #dbeafe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+      HealthCare Portal
+    </div>
+    
+    <div class="loading-text">
+      <span>Loading</span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    
+    <!-- Welcome message -->
+    <div class="welcome-message pulse">
+      <i class="fas fa-shield-alt" style="margin-right: 6px;"></i>
+      Secure & Private Healthcare Platform
+    </div>
+    
+    <!-- Version -->
+    <div style="position: absolute; bottom: 24px; font-size: 12px; opacity: 0.7;">
+      v2.0.0 | © 2026 HealthCare System
+    </div>
+  </div>
+
+  <!-- React Entry -->
+  <script type="module" src="/src/main.tsx"></script>
+
+  <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loading");
+      if(loader){
+        // Add fade out animation
+        loader.classList.add("hidden");
+        
+        // Remove from DOM after animation
+        setTimeout(() => {
+          if(loader.parentNode) {
+            loader.style.display = "none";
+          }
+        }, 500);
+      }
+    });
+
+    // Optional: Show loading time for slow connections
+    window.addEventListener("DOMContentLoaded", () => {
+      const startTime = Date.now();
+      const loader = document.getElementById("loading");
+      
+      window.addEventListener("load", () => {
+        const loadTime = Date.now() - startTime;
+        console.log(`Page loaded in ${loadTime}ms`);
+        
+        // If load time is very short, still show loader for at least 800ms for smooth experience
+        if (loadTime < 800) {
+          setTimeout(() => {
+            if(loader) {
+              loader.classList.add("hidden");
+              setTimeout(() => {
+                if(loader.parentNode) {
+                  loader.style.display = "none";
+                }
+              }, 500);
+            }
+          }, 800 - loadTime);
+        }
+      });
+    });
+  </script>
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="/src/main.tsx" as="script">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" as="style">
+
+</body>
+</html>
